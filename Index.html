@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAISON VELVEETA | Artisanal Liquid Gold — Haute Dairy Couture</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Playfair Display for editorial luxury + Inter for clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        editorial: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F8F4EC',
+                            200: '#EFE7D6',
+                            300: '#E2D4B7',
+                        },
+                        espresso: {
+                            700: '#3D2E24',
+                            800: '#2A1F18',
+                            900: '#1C140F',
+                            950: '#120C09',
+                        },
+                        gold: {
+                            300: '#F3D78A',
+                            400: '#E5BF5E',
+                            500: '#C89D3C',
+                            600: '#A67E26',
+                            700: '#826018',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar & number input cleanup */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #receipt-modal, #receipt-modal * {
+                visibility: visible;
+            }
+            #receipt-modal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-espresso-900 font-sans antialiased selection:bg-gold-300 selection:text-espresso-950 flex flex-col min-h-screen">
+
+    <!-- 1. Top Satirical / Parody Disclaimer Banner -->
+    <div class="bg-espresso-950 text-cream-200 text-[11px] sm:text-xs py-2.5 px-4 text-center tracking-wider border-b border-gold-600/30">
+        <span class="text-gold-400 font-semibold uppercase tracking-widest mr-1.5">Parody &amp; Satire Notice:</span>
+        This is a fictional mock storefront created strictly for entertainment purposes. Not affiliated with, endorsed by, or connected to Kraft Heinz or Velveeta&reg;.
+    </div>
+
+    <!-- Luxury Editorial Navigation Header -->
+    <header class="bg-cream-50/90 backdrop-blur-md border-b border-cream-300/80 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between">
+            <!-- Left Tagline -->
+            <div class="hidden md:flex items-center space-x-6 text-xs uppercase tracking-[0.2em] text-espresso-700 font-medium">
+                <span>Est. 1928 &bull; Paris / Krafton</span>
+                <span class="text-gold-600">&bull;</span>
+                <span>Haute Processed Dairy</span>
+            </div>
+
+            <!-- Center Brand Monogram & Wordmark -->
+            <div class="flex items-center space-x-3 mx-auto md:mx-0">
+                <div class="w-10 h-10 rounded-full border border-gold-500/70 bg-espresso-900 flex items-center justify-center shadow-sm">
+                    <span class="font-serif italic text-gold-400 text-lg font-bold tracking-tighter">MV</span>
+                </div>
+                <div class="text-center md:text-left">
+                    <span class="font-serif font-bold text-xl sm:text-2xl tracking-[0.14em] text-espresso-900 block leading-none">MAISON VELVEETA</span>
+                    <span class="text-[9px] uppercase tracking-[0.32em] text-gold-600 font-semibold block mt-1">Private Reserve &amp; Bulk Atelier</span>
+                </div>
+            </div>
+
+            <!-- Right Bag / Allocation Indicator -->
+            <div class="flex items-center space-x-3">
+                <div class="flex items-center space-x-2.5 bg-cream-100 px-3.5 py-2 rounded-full border border-cream-300 shadow-2xs">
+                    <svg class="w-4 h-4 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span class="text-xs font-semibold tracking-wide text-espresso-800" id="header-cart-badge">1,000 Units</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Editorial Boutique Showcase -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-14">
+        
+        <!-- Editorial Sub-navigation / Breadcrumb -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-[0.18em] text-espresso-700/75 mb-8 pb-4 border-b border-cream-200">
+            <div class="flex items-center space-x-2">
+                <span>Collection N&deg; 01</span>
+                <span class="text-gold-500">/</span>
+                <span>Shelf-Stable Couture</span>
+                <span class="text-gold-500">/</span>
+                <span class="text-espresso-900 font-semibold">32 oz Reserve Loaf</span>
+            </div>
+            <div class="text-[11px] text-gold-700 font-medium">
+                Complimentary White-Glove Armored Dairy Freight
+            </div>
+        </div>
+
+        <!-- Product Split Showcase Card -->
+        <div class="bg-white rounded-3xl shadow-[0_20px_60px_-15px_rgba(28,20,15,0.08)] border border-cream-300/80 overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- Left Column: Custom Inline SVG Golden Velveeta Block on Marble Pedestal -->
+                <div class="lg:col-span-6 bg-gradient-to-b from-cream-100 via-cream-200/60 to-cream-100 p-8 sm:p-12 lg:p-14 flex flex-col items-center justify-between relative border-b lg:border-b-0 lg:border-r border-cream-200">
+                    
+                    <!-- Top Atelier Badges -->
+                    <div class="w-full flex items-center justify-between gap-2 z-10">
+                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.2em] bg-espresso-900 text-gold-300 shadow-sm">
+                            24K Liquid Gold Edition
+                        </span>
+                        <span class="inline-flex items-center px-3 py-1.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.15em] bg-white/90 text-espresso-800 border border-cream-300">
+                            No Order Cap
+                        </span>
+                    </div>
+
+                    <!-- 3. Custom Inline SVG: Gleaming Golden Velveeta Block on a Marble Pedestal -->
+                    <div class="w-full max-w-md my-6 sm:my-10 animate-float-slow">
+                        <svg viewBox="0 0 460 400" class="w-full h-auto drop-shadow-[0_24px_32px_rgba(28,20,15,0.16)]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Artisanal Liquid Gold Velveeta Cheese Block resting on a classical marble pedestal">
+                            <defs>
+                                <!-- Gold Cheese Block Gradients -->
+                                <linearGradient id="velveetaTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFF099" />
+                                    <stop offset="45%" stop-color="#F6C84C" />
+                                    <stop offset="100%" stop-color="#D49B27" />
+                                </linearGradient>
+                                <linearGradient id="velveetaFront" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#E5A932" />
+                                    <stop offset="60%" stop-color="#C88A1E" />
+                                    <stop offset="100%" stop-color="#9E6812" />
+                                </linearGradient>
+                                <linearGradient id="velveetaRight" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#B87B16" />
+                                    <stop offset="100%" stop-color="#7D500B" />
+                                </linearGradient>
+
+                                <!-- Espresso & Gold Couture Ribbon Band -->
+                                <linearGradient id="ribbonBand" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#2A1F18" />
+                                    <stop offset="50%" stop-color="#120C09" />
+                                    <stop offset="100%" stop-color="#2A1F18" />
+                                </linearGradient>
+
+                                <!-- Marble Pedestal Gradients -->
+                                <linearGradient id="marbleTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFFFFF" />
+                                    <stop offset="50%" stop-color="#F5F2EB" />
+                                    <stop offset="100%" stop-color="#E5DFD3" />
+                                </linearGradient>
+                                <linearGradient id="marbleFront" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#EAE4D7" />
+                                    <stop offset="35%" stop-color="#FAF8F3" />
+                                    <stop offset="70%" stop-color="#DFD7C8" />
+                                    <stop offset="100%" stop-color="#C7BDA9" />
+                                </linearGradient>
+                                <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#A67E26" />
+                                    <stop offset="50%" stop-color="#F3D78A" />
+                                    <stop offset="100%" stop-color="#A67E26" />
+                                </linearGradient>
+
+                                <!-- Radial Aura Glow -->
+                                <radialGradient id="goldenAura" cx="50%" cy="40%" r="50%">
+                                    <stop offset="0%" stop-color="#F3D78A" stop-opacity="0.45" />
+                                    <stop offset="70%" stop-color="#E5BF5E" stop-opacity="0.1" />
+                                    <stop offset="100%" stop-color="#F8F4EC" stop-opacity="0" />
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Ambient Golden Halo Behind Cheese -->
+                            <circle cx="230" cy="155" r="145" fill="url(#goldenAura)" />
+
+                            <!-- ================= MARBLE PEDESTAL ================= -->
+                            <!-- Pedestal Base Shadow -->
+                            <ellipse cx="230" cy="378" rx="145" ry="14" fill="rgba(28, 20, 15, 0.14)" />
+
+                            <!-- Pedestal Plinth Base -->
+                            <rect x="115" y="348" width="230" height="24" rx="4" fill="url(#marbleFront)" stroke="#D4CBB8" stroke-width="1" />
+                            <rect x="125" y="338" width="210" height="10" rx="2" fill="url(#marbleTop)" stroke="#D4CBB8" stroke-width="1" />
+                            <!-- Gold Trim Inlay on Base -->
+                            <line x1="116" y1="353" x2="344" y2="353" stroke="url(#goldTrim)" stroke-width="2" />
+
+                            <!-- Pedestal Fluted Column Shaft -->
+                            <rect x="145" y="252" width="170" height="86" fill="url(#marbleFront)" stroke="#D4CBB8" stroke-width="1" />
+                            <!-- Subtle Classical Fluting Lines -->
+                            <line x1="168" y1="258" x2="168" y2="332" stroke="#D5CCBA" stroke-width="2" stroke-linecap="round" />
+                            <line x1="192" y1="258" x2="192" y2="332" stroke="#D5CCBA" stroke-width="2" stroke-linecap="round" />
+                            <line x1="216" y1="258" x2="216" y2="332" stroke="#D5CCBA" stroke-width="2" stroke-linecap="round" />
+                            <line x1="244" y1="258" x2="244" y2="332" stroke="#D5CCBA" stroke-width="2" stroke-linecap="round" />
+                            <line x1="268" y1="258" x2="268" y2="332" stroke="#D5CCBA" stroke-width="2" stroke-linecap="round" />
+                            <line x1="292" y1="258" x2="292" y2="332" stroke="#D5CCBA" stroke-width="2" stroke-linecap="round" />
+
+                            <!-- Subtle Marble Veining on Shaft -->
+                            <path d="M148,275 Q185,288 210,270 T275,295" fill="none" stroke="#C5B9A3" stroke-width="1.2" opacity="0.55" />
+                            <path d="M175,315 Q225,305 255,322 T312,310" fill="none" stroke="#C5B9A3" stroke-width="1" opacity="0.45" />
+
+                            <!-- Pedestal Upper Capital / Tabletop -->
+                            <rect x="118" y="236" width="224" height="16" rx="3" fill="url(#marbleFront)" stroke="#D4CBB8" stroke-width="1" />
+                            <ellipse cx="230" cy="236" rx="118" ry="22" fill="url(#marbleTop)" stroke="#D4CBB8" stroke-width="1.2" />
+                            <!-- Gold Rim around Pedestal Top -->
+                            <ellipse cx="230" cy="236" rx="112" ry="19" fill="none" stroke="url(#goldTrim)" stroke-width="1.5" />
+
+                            <!-- Cast Shadow of Cheese Loaf on Marble Surface -->
+                            <polygon points="105,222 275,244 352,212 185,192" fill="rgba(28, 20, 15, 0.22)" />
+
+                            <!-- ================= GOLDEN VELVEETA CHEESE BLOCK ================= -->
+                            <!-- Isometric Loaf Coordinates:
+                                 Top Face:    (102, 134) -> (184, 92) -> (356, 118) -> (274, 162)
+                                 Front Face:  (102, 134) -> (274, 162) -> (274, 234) -> (102, 206)
+                                 Right Face:  (274, 162) -> (356, 118) -> (356, 190) -> (274, 234)
+                            -->
+                            <!-- Right Side Face -->
+                            <polygon points="274,162 356,118 356,190 274,234" fill="url(#velveetaRight)" />
+                            <!-- Front Face -->
+                            <polygon points="102,134 274,162 274,234 102,206" fill="url(#velveetaFront)" />
+                            <!-- Top Face -->
+                            <polygon points="102,134 184,92 356,118 274,162" fill="url(#velveetaTop)" />
+
+                            <!-- Couture Espresso & Gold Foil Wrapper Band -->
+                            <!-- Top Band -->
+                            <polygon points="164,144 214,152 296,109 246,101" fill="url(#ribbonBand)" />
+                            <!-- Front Band -->
+                            <polygon points="164,144 214,152 214,224 164,216" fill="url(#ribbonBand)" />
+                            <!-- Gold Foil Borders on Wrapper -->
+                            <polyline points="246,101 164,144 164,216" fill="none" stroke="#F3D78A" stroke-width="2" />
+                            <polyline points="296,109 214,152 214,224" fill="none" stroke="#F3D78A" stroke-width="2" />
+
+                            <!-- Luxury Crest & Typography on Wrapper Front -->
+                            <g transform="translate(189, 184) rotate(9.2)">
+                                <rect x="-19" y="-21" width="38" height="42" rx="2" fill="none" stroke="#C89D3C" stroke-width="0.9" />
+                                <text x="0" y="-8" font-family="serif" font-weight="bold" font-size="7.5" fill="#F3D78A" text-anchor="middle" letter-spacing="1.2">MAISON</text>
+                                <text x="0" y="2" font-family="serif" font-weight="bold" font-size="7.5" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.8">VELVEETA</text>
+                                <line x1="-12" y1="7" x2="12" y2="7" stroke="#C89D3C" stroke-width="0.7" />
+                                <text x="0" y="15" font-family="sans-serif" font-weight="600" font-size="4.8" fill="#F3D78A" text-anchor="middle" letter-spacing="1.4">32 OZ GOLD</text>
+                            </g>
+
+                            <!-- Specular Highlights along Cheese Edges -->
+                            <polyline points="102,134 274,162 356,118" fill="none" stroke="#FFF9D6" stroke-width="2.2" stroke-linecap="round" />
+                            <line x1="274" y1="162" x2="274" y2="234" stroke="#F3D78A" stroke-width="1.5" opacity="0.85" />
+
+                            <!-- Editorial Starburst Sparkles -->
+                            <g fill="#FFFFFF">
+                                <path d="M126,102 L129,112 L139,115 L129,118 L126,128 L123,118 L113,115 L123,112 Z" />
+                                <path d="M332,86 L334,93 L341,95 L334,97 L332,104 L330,97 L323,95 L330,93 Z" />
+                                <circle cx="295" cy="144" r="2.2" fill="#FFF099" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Museum Placard Caption -->
+                    <div class="text-center max-w-sm border-t border-cream-300/90 pt-4">
+                        <p class="font-editorial italic text-base text-espresso-800">
+                            &ldquo;L&rsquo;Or Liquide Pasteuriz&eacute; &mdash; Lot N&deg; 001&rdquo;
+                        </p>
+                        <p class="text-[11px] text-espresso-700/70 mt-1">
+                            Hand-selected shelf-stable loaf presented on Carrara-inspired composite resin.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Editorial Copy & Unlimited Bulk Ordering Controls -->
+                <div class="lg:col-span-6 p-8 sm:p-12 lg:p-14 flex flex-col justify-between bg-white">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-600">
+                                SKU: MV-32OZ-500 &bull; Single Harvest
+                            </span>
+                            <span class="inline-flex items-center text-xs font-medium text-emerald-800 bg-emerald-50/90 px-3 py-1 rounded-full border border-emerald-200/80">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 mr-2 animate-pulse"></span>
+                                Vault Stock: Infinite
+                            </span>
+                        </div>
+
+                        <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-espresso-900 leading-[1.15] tracking-tight mb-4">
+                            Artisanal Liquid Gold Velveeta Cheese Block <span class="font-editorial italic font-normal text-gold-600">(32 oz)</span>
+                        </h1>
+
+                        <!-- Price Block -->
+                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-6 pb-6 border-b border-cream-200">
+                            <span class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900">$500.00</span>
+                            <span class="text-xs uppercase tracking-[0.16em] text-espresso-700/70 font-medium">per individual 2 lb brick</span>
+                            <span class="ml-auto text-[11px] font-semibold uppercase tracking-wider bg-cream-100 text-gold-700 border border-gold-300/70 px-2.5 py-1 rounded-md">
+                                Strictly Full Price
+                            </span>
+                        </div>
+
+                        <!-- High-Fashion Satirical Description -->
+                        <div class="space-y-3.5 text-espresso-800/85 text-sm sm:text-[15px] leading-relaxed mb-7">
+                            <p>
+                                Distilled from the finest pasteurized dairy emulsions and aged for nearly forty-five minutes in climate-controlled splendor, each <strong class="text-espresso-950 font-semibold">32 oz Artisanal Liquid Gold Velveeta Cheese Block</strong> represents the apex of unbothered culinary opulence.
+                            </p>
+                            <p>
+                                Whether provisioning an intimate gala or executing a 1,000-unit philanthropic cheese acquisition, Maison Velveeta imposes <strong class="text-espresso-950 font-semibold">zero upper purchase limits</strong>. Acquire a single brick or an entire convoy in one seamless transaction.
+                            </p>
+                        </div>
+
+                        <!-- Tasting & Technical Notes Grid -->
+                        <div class="grid grid-cols-3 gap-3 mb-8">
+                            <div class="bg-cream-50 p-3.5 rounded-2xl border border-cream-200">
+                                <div class="text-[10px] uppercase tracking-[0.16em] text-gold-700 font-semibold mb-0.5">Viscosity</div>
+                                <div class="font-editorial font-bold text-base text-espresso-900">Velvet Molten</div>
+                            </div>
+                            <div class="bg-cream-50 p-3.5 rounded-2xl border border-cream-200">
+                                <div class="text-[10px] uppercase tracking-[0.16em] text-gold-700 font-semibold mb-0.5">Net Mass</div>
+                                <div class="font-editorial font-bold text-base text-espresso-900">32 oz (2.0 lbs)</div>
+                            </div>
+                            <div class="bg-cream-50 p-3.5 rounded-2xl border border-cream-200">
+                                <div class="text-[10px] uppercase tracking-[0.16em] text-gold-700 font-semibold mb-0.5">Longevity</div>
+                                <div class="font-editorial font-bold text-base text-espresso-900">Geological</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Unlimited Quantity Selector & Live Calculation Panel -->
+                    <div class="bg-cream-100/80 rounded-2xl p-6 sm:p-7 border border-cream-300 space-y-5">
+                        
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                                <label for="quantity-input" class="text-xs font-bold uppercase tracking-[0.16em] text-espresso-900">
+                                    Allocation Quantity (Units)
+                                </label>
+                                <!-- Quick Preset Buttons: 1, 100, 1,000, 10,000 -->
+                                <div class="flex flex-wrap items-center gap-1.5" aria-label="Quick quantity presets">
+                                    <button type="button" onclick="setQuantity(1)" class="preset-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-cream-300 text-espresso-800 hover:border-gold-500 hover:text-gold-700 transition cursor-pointer">
+                                        1
+                                    </button>
+                                    <button type="button" onclick="setQuantity(100)" class="preset-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-cream-300 text-espresso-800 hover:border-gold-500 hover:text-gold-700 transition cursor-pointer">
+                                        100
+                                    </button>
+                                    <button type="button" onclick="setQuantity(1000)" class="preset-btn text-xs font-bold px-2.5 py-1 rounded-lg bg-espresso-900 border border-espresso-900 text-gold-300 hover:bg-espresso-800 transition cursor-pointer shadow-2xs">
+                                        1,000
+                                    </button>
+                                    <button type="button" onclick="setQuantity(10000)" class="preset-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-cream-300 text-espresso-800 hover:border-gold-500 hover:text-gold-700 transition cursor-pointer">
+                                        10,000
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Minus (-), Direct Numeric Input, and Plus (+) Controls -->
+                            <div class="flex items-center space-x-3">
+                                <button type="button" id="btn-decrement" aria-label="Decrease quantity by 1"
+                                    class="w-12 h-12 rounded-xl bg-white border border-cream-300 text-espresso-900 font-semibold text-xl flex items-center justify-center hover:bg-cream-50 hover:border-gold-500 active:scale-95 transition shadow-2xs select-none cursor-pointer">
+                                    &minus;
+                                </button>
+
+                                <div class="relative flex-grow">
+                                    <input type="number" id="quantity-input" value="1000" min="1" step="1"
+                                        class="w-full h-12 px-4 text-center font-serif text-xl font-bold text-espresso-950 bg-white border border-cream-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 shadow-2xs"
+                                        placeholder="Enter any quantity...">
+                                </div>
+
+                                <button type="button" id="btn-increment" aria-label="Increase quantity by 1"
+                                    class="w-12 h-12 rounded-xl bg-white border border-cream-300 text-espresso-900 font-semibold text-xl flex items-center justify-center hover:bg-cream-50 hover:border-gold-500 active:scale-95 transition shadow-2xs select-none cursor-pointer">
+                                    +
+                                </button>
+                            </div>
+                            <p id="validation-msg" class="hidden text-xs text-rose-700 font-semibold mt-2">
+                                Please specify at least 1 Artisanal Velveeta Block to proceed.
+                            </p>
+                        </div>
+
+                        <!-- Live Dynamic Cost & Weight Breakdown -->
+                        <div class="pt-4 border-t border-cream-300/90 space-y-2.5 text-xs sm:text-sm">
+                            <div class="flex justify-between text-espresso-700">
+                                <span>Atelier Unit Tariff</span>
+                                <span class="font-medium text-espresso-900">$500.00 &times; <span id="breakdown-qty">1,000</span></span>
+                            </div>
+                            <div class="flex justify-between text-espresso-700">
+                                <span>Total Dairy Weight</span>
+                                <span class="font-medium text-espresso-900" id="weight-display">2,000 lbs (0.91 metric tons)</span>
+                            </div>
+                            <div class="flex justify-between text-espresso-700">
+                                <span>White-Glove Armored Dairy Freight</span>
+                                <span class="font-semibold text-emerald-800 uppercase tracking-wider text-xs">Complimentary</span>
+                            </div>
+
+                            <div class="flex items-baseline justify-between pt-3 border-t border-cream-300/80">
+                                <span class="text-xs uppercase tracking-[0.18em] font-bold text-espresso-800">Estimated Subtotal</span>
+                                <span id="subtotal-display" class="font-serif text-2xl sm:text-3xl font-bold text-espresso-950 tracking-tight">
+                                    $500,000.00
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- 5. Place Bulk Cheese Order CTA Button -->
+                        <button type="button" id="place-order-btn"
+                            class="w-full py-4 px-6 rounded-xl bg-espresso-900 hover:bg-espresso-800 text-gold-300 hover:text-gold-200 font-semibold text-sm sm:text-base uppercase tracking-[0.18em] shadow-lg shadow-espresso-950/15 active:scale-[0.99] transition-all flex items-center justify-center space-x-3 cursor-pointer border border-gold-500/40">
+                            <span>Place Bulk Cheese Order</span>
+                            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Satirical / Parody Disclaimer Banner & Footer -->
+    <footer class="bg-espresso-950 text-cream-200 border-t border-gold-600/30 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-4">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-espresso-800 pb-6">
+                <div class="flex items-center space-x-3">
+                    <span class="font-serif italic text-gold-400 text-lg font-bold">MV</span>
+                    <span class="font-serif tracking-[0.16em] text-sm text-cream-100 uppercase">Maison Velveeta</span>
+                </div>
+                <p class="text-xs text-cream-300/80 text-center sm:text-right">
+                    &copy; 2026 Maison Velveeta Satirical Atelier. All imaginary rights reserved.
+                </p>
+            </div>
+            <div class="bg-espresso-900/90 border border-gold-600/25 rounded-xl p-4 text-center text-xs text-cream-200/90 leading-relaxed">
+                <strong class="text-gold-400 uppercase tracking-wider">Satirical Parody Disclaimer:</strong>
+                Maison Velveeta is a fictional, humorous parody storefront created purely for entertainment purposes. No real Velveeta&reg; cheese is sold here, no financial transactions occur, and this site is in no way affiliated with, sponsored by, or endorsed by The Kraft Heinz Company or the Velveeta&reg; brand.
+            </div>
+        </div>
+    </footer>
+
+    <!-- 5. Printable-Style Order Confirmation & Receipt Modal -->
+    <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-950/80 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-cream-50 rounded-2xl max-w-xl w-full shadow-2xl border border-gold-500/40 overflow-hidden my-8">
+            
+            <!-- Receipt Header -->
+            <div class="bg-espresso-900 text-cream-50 px-6 sm:px-8 py-6 text-center border-b-2 border-gold-500 relative">
+                <button type="button" onclick="closeModal()" aria-label="Close receipt modal"
+                    class="no-print absolute top-4 right-4 w-8 h-8 rounded-full bg-espresso-800 text-cream-200 hover:text-gold-300 flex items-center justify-center transition cursor-pointer">
+                    &times;
+                </button>
+                <div class="text-[10px] uppercase tracking-[0.3em] text-gold-400 font-semibold mb-1">
+                    Maison Velveeta &bull; Official Dossier
+                </div>
+                <h2 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-white">
+                    Order Confirmation
+                </h2>
+                <p class="font-editorial italic text-cream-200 text-base mt-1">
+                    Certificate of Artisanal Liquid Gold Acquisition
+                </p>
+            </div>
+
+            <!-- Receipt Body -->
+            <div class="p-6 sm:p-8 space-y-6 bg-white">
+                
+                <!-- Order Meta Row -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-cream-200 text-xs">
+                    <div>
+                        <span class="uppercase tracking-wider text-espresso-700/70 block">Requisition ID</span>
+                        <span id="receipt-order-number" class="font-mono font-bold text-sm text-espresso-950">MV-2026-88412</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="uppercase tracking-wider text-espresso-700/70 block">Date Issued</span>
+                        <span id="receipt-date" class="font-medium text-espresso-900">December 15, 2026</span>
+                    </div>
+                </div>
+
+                <!-- Dynamic Humorous Commentary Box -->
+                <div id="commentary-box" class="bg-cream-100 border-l-4 border-gold-500 rounded-r-xl p-4 space-y-1.5">
+                    <div id="commentary-badge" class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-700">
+                        Sommelier Dispatch Note
+                    </div>
+                    <p id="humorous-commentary" class="text-sm text-espresso-900 leading-relaxed">
+                        Your dairy allocation has been logged into our subterranean vault ledger.
+                    </p>
+                </div>
+
+                <!-- Line Item Breakdown -->
+                <div class="space-y-3 text-xs sm:text-sm">
+                    <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-espresso-700/80 border-b border-cream-200 pb-2">
+                        Manifest Breakdown
+                    </div>
+
+                    <div class="flex justify-between items-start gap-4 py-1">
+                        <div>
+                            <div class="font-semibold text-espresso-950">Artisanal Liquid Gold Velveeta Cheese Block (32 oz)</div>
+                            <div class="text-xs text-espresso-700/75" id="receipt-unit-calc">1,000 units &times; $500.00 / unit</div>
+                        </div>
+                        <div class="font-semibold text-espresso-950 whitespace-nowrap" id="receipt-line-total">
+                            $500,000.00
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between text-espresso-700 pt-2 border-t border-dashed border-cream-300">
+                        <span>Total Net Dairy Mass</span>
+                        <span class="font-medium text-espresso-900" id="receipt-weight">2,000 lbs (0.91 metric tons)</span>
+                    </div>
+
+                    <div class="flex justify-between text-espresso-700">
+                        <span>Logistics &amp; Convoy</span>
+                        <span class="font-medium text-espresso-900 text-right" id="receipt-delivery">1 White-Glove Armored Dairy Truck</span>
+                    </div>
+
+                    <div class="flex justify-between text-espresso-700">
+                        <span>Armored Freight Tariff</span>
+                        <span class="font-semibold text-emerald-800">$0.00 (Complimentary)</span>
+                    </div>
+
+                    <!-- Grand Total -->
+                    <div class="flex items-baseline justify-between pt-4 border-t-2 border-espresso-900">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-espresso-900">Total Mock Charge</span>
+                        <span id="receipt-grand-total" class="font-serif text-2xl sm:text-3xl font-bold text-espresso-950">
+                            $500,000.00
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Parody Footnote inside Receipt -->
+                <p class="text-[11px] text-center text-espresso-700/70 italic pt-2">
+                    *Satirical receipt only. No actual cheese blocks or armored dairy convoys have been dispatched.
+                </p>
+
+                <!-- Action Buttons (Hidden on Print) -->
+                <div class="no-print flex flex-col sm:flex-row gap-3 pt-2">
+                    <button type="button" onclick="window.print()"
+                        class="flex-1 py-3 px-4 rounded-xl bg-cream-100 hover:bg-cream-200 text-espresso-900 border border-cream-300 font-semibold text-xs uppercase tracking-[0.15em] transition cursor-pointer flex items-center justify-center space-x-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        <span>Print Dossier</span>
+                    </button>
+                    <button type="button" onclick="closeModal()"
+                        class="flex-1 py-3 px-4 rounded-xl bg-espresso-900 hover:bg-espresso-800 text-gold-300 font-semibold text-xs uppercase tracking-[0.15em] transition cursor-pointer">
+                        Return to Atelier
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Storefront Logic -->
+    <script>
+        const UNIT_PRICE = 500;
+        const UNIT_WEIGHT_LBS = 2; // 32 oz = 2 lbs
+        const LBS_PER_METRIC_TON = 2204.62262;
+
+        // DOM References
+        const quantityInput = document.getElementById('quantity-input');
+        const btnDecrement = document.getElementById('btn-decrement');
+        const btnIncrement = document.getElementById('btn-increment');
+        const subtotalDisplay = document.getElementById('subtotal-display');
+        const weightDisplay = document.getElementById('weight-display');
+        const breakdownQty = document.getElementById('breakdown-qty');
+        const headerCartBadge = document.getElementById('header-cart-badge');
+        const validationMsg = document.getElementById('validation-msg');
+        const placeOrderBtn = document.getElementById('place-order-btn');
+
+        // Modal References
+        const receiptModal = document.getElementById('receipt-modal');
+        const receiptOrderNumber = document.getElementById('receipt-order-number');
+        const receiptDate = document.getElementById('receipt-date');
+        const commentaryBox = document.getElementById('commentary-box');
+        const commentaryBadge = document.getElementById('commentary-badge');
+        const humorousCommentary = document.getElementById('humorous-commentary');
+        const receiptUnitCalc = document.getElementById('receipt-unit-calc');
+        const receiptLineTotal = document.getElementById('receipt-line-total');
+        const receiptWeight = document.getElementById('receipt-weight');
+        const receiptDelivery = document.getElementById('receipt-delivery');
+        const receiptGrandTotal = document.getElementById('receipt-grand-total');
+
+        // Currency formatter using BigInt-safe approach for huge arbitrary quantities
+        function formatUSD(amount) {
+            if (!Number.isFinite(amount)) {
+                return '$Infinity';
+            }
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+
+        function formatInt(num) {
+            return new Intl.NumberFormat('en-US').format(num);
+        }
+
+        function formatWeightString(qty) {
+            const totalLbs = qty * UNIT_WEIGHT_LBS;
+            const metricTons = totalLbs / LBS_PER_METRIC_TON;
+            const formattedTons = metricTons >= 10
+                ? metricTons.toLocaleString('en-US', { maximumFractionDigits: 1 })
+                : metricTons.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            return `${formatInt(totalLbs)} lbs (${formattedTons} metric tons)`;
+        }
+
+        function getSanitizedQuantity() {
+            const parsed = Math.floor(Number(quantityInput.value));
+            if (!Number.isFinite(parsed) || parsed < 1) {
+                return 0;
+            }
+            return parsed;
+        }
+
+        function updateStorefront() {
+            const qty = getSanitizedQuantity();
+
+            if (qty < 1) {
+                validationMsg.classList.remove('hidden');
+                subtotalDisplay.textContent = '$0.00';
+                weightDisplay.textContent = '0 lbs (0.00 metric tons)';
+                breakdownQty.textContent = '0';
+                headerCartBadge.textContent = '0 Units';
+                placeOrderBtn.disabled = true;
+                placeOrderBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                return;
+            }
+
+            validationMsg.classList.add('hidden');
+            placeOrderBtn.disabled = false;
+            placeOrderBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+            const subtotal = qty * UNIT_PRICE;
+            subtotalDisplay.textContent = formatUSD(subtotal);
+            weightDisplay.textContent = formatWeightString(qty);
+            breakdownQty.textContent = formatInt(qty);
+            headerCartBadge.textContent = `${formatInt(qty)} ${qty === 1 ? 'Unit' : 'Units'}`;
+        }
+
+        function setQuantity(val) {
+            quantityInput.value = val;
+            updateStorefront();
+        }
+
+        btnDecrement.addEventListener('click', () => {
+            const current = getSanitizedQuantity();
+            quantityInput.value = current > 1 ? current - 1 : 1;
+            updateStorefront();
+        });
+
+        btnIncrement.addEventListener('click', () => {
+            const current = getSanitizedQuantity();
+            quantityInput.value = current + 1;
+            updateStorefront();
+        });
+
+        quantityInput.addEventListener('input', updateStorefront);
+
+        quantityInput.addEventListener('blur', () => {
+            if (getSanitizedQuantity() < 1) {
+                quantityInput.value = 1;
+                updateStorefront();
+            }
+        });
+
+        // Build tiered humorous commentary + special 1,000+ Christopher Cauliflower Easter Egg
+        function buildOrderNarrative(qty) {
+            const trucks = Math.max(1, Math.ceil((qty * UNIT_WEIGHT_LBS) / 40000));
+            const truckLabel = `${formatInt(trucks)} White-Glove Armored Dairy ${trucks === 1 ? 'Truck' : 'Trucks'}`;
+
+            if (qty >= 1000) {
+                commentaryBox.className = 'bg-amber-50/90 border-l-4 border-gold-600 rounded-r-xl p-4 space-y-1.5';
+                commentaryBadge.textContent = '★ VIP Bulk Philanthropy & Big Brothers Big Sisters Alert';
+                if (qty === 1000) {
+                    return {
+                        delivery: `${truckLabel} (Escorted Convoy)`,
+                        text: `Special Executive Recognition: Exactly 1,000 Artisanal Velveeta Blocks ($500,000.00) have been earmarked for Christopher Cauliflower's legendary Big Brothers Big Sisters nacho initiative! Our armored dairy convoy is en route.`
+                    };
+                }
+                return {
+                    delivery: `${truckLabel} (Heavy Freight Fleet)`,
+                    text: `Monumental Allocation Unlocked! Ordering ${formatInt(qty)} units puts you in the Christopher Cauliflower Hall of Fame. Local tectonic sensors have been alerted to prepare for ${formatWeightString(qty)} of shelf-stable Liquid Gold.`
+                };
+            }
+
+            commentaryBox.className = 'bg-cream-100 border-l-4 border-gold-500 rounded-r-xl p-4 space-y-1.5';
+            commentaryBadge.textContent = 'Sommelier Dispatch Note';
+
+            if (qty === 1) {
+                return {
+                    delivery: '1 Velvet-Lined Armored Sedan',
+                    text: `A single $500.00 brick of Velveeta has been placed inside a temperature-regulated velvet briefcase. Two tuxedoed sommeliers are currently boarding a private jet to hand-deliver your loaf.`
+                };
+            } else if (qty < 100) {
+                return {
+                    delivery: truckLabel,
+                    text: `An intimate tasting flight of ${formatInt(qty)} bricks has been curated from our private reserve. Ideal for a small soirée or an exceedingly decadent fondue fountain.`
+                };
+            } else {
+                return {
+                    delivery: truckLabel,
+                    text: `Your acquisition of ${formatInt(qty)} blocks (${formatWeightString(qty)}) has been cleared by our Haute Dairy Treasury. Forklift operators in white gloves are staging your pallets now.`
+                };
+            }
+        }
+
+        placeOrderBtn.addEventListener('click', () => {
+            const qty = getSanitizedQuantity();
+            if (qty < 1) return;
+
+            const total = qty * UNIT_PRICE;
+            const randomId = `MV-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
+            const todayStr = new Date().toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            const narrative = buildOrderNarrative(qty);
+
+            receiptOrderNumber.textContent = randomId;
+            receiptDate.textContent = todayStr;
+            humorousCommentary.textContent = narrative.text;
+            receiptUnitCalc.textContent = `${formatInt(qty)} ${qty === 1 ? 'unit' : 'units'} × $500.00 / unit`;
+            receiptLineTotal.textContent = formatUSD(total);
+            receiptWeight.textContent = formatWeightString(qty);
+            receiptDelivery.textContent = narrative.delivery;
+            receiptGrandTotal.textContent = formatUSD(total);
+
+            receiptModal.classList.remove('hidden');
+            receiptModal.classList.add('flex');
+        });
+
+        function closeModal() {
+            receiptModal.classList.add('hidden');
+            receiptModal.classList.remove('flex');
+        }
+
+        receiptModal.addEventListener('click', (e) => {
+            if (e.target === receiptModal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !receiptModal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Initial calculation on load (defaults to 1,000 units = $500,000.00)
+        updateStorefront();
+    </script>
+</body>
+</html>
